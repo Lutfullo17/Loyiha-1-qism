@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Register</title>
+
+  <style>
+    *{margin:0;padding:0;box-sizing:border-box;font-family:"Segoe UI",Tahoma,Geneva,Verdana,sans-serif}
+    body{
+      min-height:100vh;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding:24px;
+      background: radial-gradient(circle at 20% 20%, #7c3aed 0%, transparent 45%),
+                  radial-gradient(circle at 80% 30%, #22c55e 0%, transparent 45%),
+                  linear-gradient(135deg,#0ea5e9,#7c3aed);
+    }
+
+    .wrap{
+      width:min(980px,100%);
+      display:grid;
+      grid-template-columns: 1.1fr 1fr;
+      gap:22px;
+      align-items:stretch;
+    }
+
+    .left{
+      color:#fff;
+      padding:34px;
+      border-radius:18px;
+      background: rgba(255,255,255,.12);
+      border: 1px solid rgba(255,255,255,.22);
+      box-shadow: 0 20px 50px rgba(0,0,0,.25);
+      backdrop-filter: blur(10px);
+    }
+    .left h1{font-size:34px;line-height:1.1;margin-bottom:12px}
+    .left p{opacity:.92;line-height:1.6;margin-bottom:18px}
+    .badges{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}
+    .badge{
+      padding:9px 12px;
+      border-radius:999px;
+      font-size:13px;
+      background: rgba(255,255,255,.14);
+      border:1px solid rgba(255,255,255,.22);
+    }
+
+    .card{
+      background:#fff;
+      border-radius:18px;
+      padding:26px;
+      box-shadow: 0 20px 50px rgba(0,0,0,.22);
+      animation: pop .7s ease;
+    }
+    @keyframes pop{
+      from{opacity:0;transform:translateY(14px)}
+      to{opacity:1;transform:translateY(0)}
+    }
+    .card h2{font-size:22px;color:#111827;margin-bottom:6px}
+    .card .sub{font-size:13px;color:#6b7280;margin-bottom:18px}
+
+    .grid{
+      display:grid;
+      grid-template-columns: 1fr 1fr;
+      gap:14px;
+    }
+    .form-group{display:flex;flex-direction:column;gap:6px}
+    label{font-size:13px;color:#374151}
+    input{
+      width:100%;
+      padding:11px 12px;
+      border-radius:10px;
+      border:1px solid #e5e7eb;
+      outline:none;
+      font-size:14px;
+      transition:.2s;
+      background:#fff;
+    }
+    input:focus{
+      border-color:#7c3aed;
+      box-shadow: 0 0 0 3px rgba(124,58,237,.15);
+    }
+    input::placeholder{color:#9ca3af}
+
+    .full{grid-column: 1 / -1;}
+
+    /* file input (image) */
+    .file{
+      position:relative;
+      border:1px dashed #c7cce1;
+      background:#fafaff;
+      padding:14px;
+      border-radius:12px;
+    }
+    .file .hint{font-size:12px;color:#6b7280;margin-top:6px}
+    .file input[type="file"]{
+      padding:10px;
+      border:none;
+      background:transparent;
+    }
+
+    .error{
+      margin-top:10px;
+      padding:10px 12px;
+      border-radius:12px;
+      background:#fee2e2;
+      color:#991b1b;
+      font-size:13px;
+      border:1px solid #fecaca;
+      text-align:center;
+    }
+
+    .actions{
+      margin-top:16px;
+      display:flex;
+      gap:12px;
+      align-items:center;
+    }
+    button{
+      flex:1;
+      padding:12px 14px;
+      border:none;
+      border-radius:12px;
+      cursor:pointer;
+      color:#fff;
+      font-weight:700;
+      background: linear-gradient(135deg,#0ea5e9,#7c3aed);
+      transition:.2s;
+    }
+    button:hover{transform:translateY(-1px);box-shadow:0 12px 22px rgba(0,0,0,.18)}
+    button:active{transform:translateY(0);box-shadow:none}
+
+    .link{
+      flex:1;
+      text-align:center;
+      font-size:13px;
+      color:#6b7280;
+    }
+    .link a{color:#7c3aed;text-decoration:none;font-weight:600}
+    .link a:hover{text-decoration:underline}
+
+    .mini{
+      display:flex;
+      gap:10px;
+      margin-top:12px;
+      font-size:12px;
+      color:#6b7280;
+      line-height:1.4;
+    }
+
+    @media (max-width: 860px){
+      .wrap{grid-template-columns:1fr}
+      .left{order:2}
+      .card{order:1}
+    }
+  </style>
+</head>
+<body>
+
+  <div class="wrap">
+
+    <section class="left">
+      <h1>Market hisobingizni yarating</h1>
+      <p>
+        Profil ma’lumotlaringizni to‘ldiring: telefon, manzil, yosh va rasm.
+        Keyin tizimga kirib mahsulotlar bilan ishlashingiz mumkin.
+      </p>
+
+      <div class="badges">
+        <div class="badge">✅ Username</div>
+        <div class="badge">📞 Phone</div>
+        <div class="badge">📧 Email</div>
+        <div class="badge">🖼️ Image</div>
+        <div class="badge">🏠 Address</div>
+        <div class="badge">🎂 Age</div>
+      </div>
+    </section>
+
+    <div class="card">
+      <h2>Create Account</h2>
+      <div class="sub">Barcha maydonlarni to‘ldiring</div>
+
+      <!-- IMPORTANT: enctype file upload uchun -->
+      <form method="post" enctype="multipart/form-data">
+        {% csrf_token %}
+
+        <div class="grid">
+          <div class="form-group">
+            <label>Username</label>
+            <input type="text" name="username" placeholder="Enter username" required>
+          </div>
+
+          <div class="form-group">
+            <label>Phone</label>
+            <input type="text" name="phone" placeholder="+998901234567" required>
+          </div>
+
+          <div class="form-group full">
+            <label>Email</label>
+            <input type="email" name="email" placeholder="example@gmail.com" required>
+          </div>
+
+          <div class="form-group full file">
+            <label>Profile Image</label>
+            <input type="file" name="image" accept="image/*">
+            <div class="hint">PNG/JPG tavsiya qilinadi. (ixtiyoriy)</div>
+          </div>
+
+          <div class="form-group full">
+            <label>Address</label>
+            <input type="text" name="address" placeholder="Toshkent, Chilonzor..." required>
+          </div>
+
+          <div class="form-group">
+            <label>Age</label>
+            <input type="number" name="age" placeholder="18" min="1" max="120" required>
+          </div>
+
+          <div class="form-group">
+            <label>Password</label>
+            <input type="password" name="password" placeholder="Enter password" required>
+          </div>
+
+          <div class="form-group full">
+            <label>Confirm Password</label>
+            <input type="password" name="confirm_password" placeholder="Confirm password" required>
+          </div>
+        </div>
+
+        {% if error %}
+          <div class="error">{{ error }}</div>
+        {% endif %}
+
+        <div class="actions">
+          <button type="submit">Sign Up</button>
+          <div class="link">
+            Account bormi?
+            <a href="#">Login</a>
+          </div>
+        </div>
+
+        <div class="mini">
+          <span>🔒 Parol kamida 8ta belgi bo‘lsin.</span>
+          <span>📌 Rasm ixtiyoriy.</span>
+        </div>
+      </form>
+    </div>
+
+  </div>
+
+</body>
+</html>

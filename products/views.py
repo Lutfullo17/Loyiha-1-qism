@@ -5,7 +5,7 @@ from products.models import Category, Product
 
 class HomeView(View):
     def get(self, request):
-        categories = Category.objects.all()
+        categories = Category.objects.all().order_by('-id')[:4]
         products = Product.objects.all()
 
         return render(request, 'index.html', {
@@ -14,12 +14,19 @@ class HomeView(View):
         })
 
 
-class ProductFilterView(View):
-    def get(self, request, c_id):
-        category = Category.objects.get(id=c_id)
-        products = category.products.all()
-        return render(request, 'index.html', {
+class ProductsView(View):
+    def get(self, request ):
+        products = Product.objects.all()
+        return render(request, 'product.html', {
             'products': products,
         })
 
-    
+
+class ProductDetailView(View):
+    def get(self, request, id):
+        product = Product.objects.get(id=id)
+        images = product.images.all()
+        return render(request, 'product_detail.html', {
+            'product': product,
+            'images': images,
+        })
