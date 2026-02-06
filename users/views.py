@@ -1,8 +1,8 @@
 from django.shortcuts import render, redirect
 from django.utils import timezone
 from django.views import View
-from .models import User, EmailCode
 from django.contrib.auth import authenticate, login, logout
+from .models import *
 from .utls import generate_code
 from django.conf import settings
 from django.core.mail import EmailMultiAlternatives
@@ -27,6 +27,11 @@ class RegisterView(View):
             return render(request, 'auth/register.html', {
                 "error": "Bu username band"
             })
+        if User.objects.filter(email=email).exists():
+            return render(request, 'auth/register.html', {
+                "error": "Bu email allaqachon ro'yxatdan o'tgan"
+            })
+
         if password !=confirm_password:
             return render(request, 'auth/register.html', {
                 "error": "Parollar mos emas "
@@ -132,6 +137,48 @@ class LoginView(View):
 def logout1(request):
     logout(request)
     return redirect('login')
+
+def add_to_cart(request,  id):
+    product = Product.objects.get(id=id)
+
+    quantity = int(request.POST.get("quantity", 1))
+    cart_item = Cart.objects.filter(user=request.user, product=product).first()
+    if cart_item:
+        cart_item.quantity += int(quantity)
+        cart_item.save()
+    else:
+        Cart.objects.create(
+            user=request.user,
+            product=product,
+            quantity=quantity
+        )
+
+    return redirect('home')
+
+def checkout(request):
+    cart_items = Cart.objects.filter(user=request.user)
+    if not cart_items:
+        return redirect('home')
+
+    total_price = sum(item.total_price for item in cart_items)
+
+    if request.user.balance < total_price:
+        return redirect('home')
+
+    order = Order.objects.create(
+        user=request.user
+    )
+    for item in cart_items:
+        OrderItem.objects.create(
+            product=item.product,
+            order = order,
+            quantity=item.quantity,
+            price=item.product.price
+        )
+
+
+    cart_items.delete()
+    return redirect('home')
 
 
 

@@ -2,7 +2,7 @@
 {% load static %}
 <html>
 <head>
-<title>Online Do'kon </title>
+<title>Online do'kon</title>
 <link href="{% static 'new/css/bootstrap.css' %}" rel="stylesheet" type="text/css" media="all" />
 <!--jQuery(necessary for Bootstrap's JavaScript plugins)-->
 <script src="{% static 'new/js/jquery-1.11.0.min.js' %}"></script>
@@ -13,7 +13,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
 <!--start-menu-->
-<script src="{% static 'new/js/simpleCart.min.js'   %}"> </script>
+<script src="{% static 'new/js/simpleCart.min.js' %}"> </script>
 <link href="{% static 'new/css/memenu.css' %}" rel="stylesheet" type="text/css" media="all" />
 <script type="text/javascript" src="{% static 'new/js/memenu.js' %}"></script>
 <script>$(document).ready(function(){$(".memenu").memenu();});</script>
@@ -21,72 +21,30 @@
 <script src="{% static 'new/js/jquery.easydropdown.js' %}"></script>
 </head>
 <body>
+
 	<!--start-logo-->
 	<div class="logo">
-		<a href="index.html"><h1>Mahsulotning Malumotlari</h1></a>
+		<a href="index.html"><h1>Mahsulotning ma'lumotlari</h1></a>
 	</div>
 	<!--start-logo-->
-	<!--bottom-header-->
+<!--bottom-header-->
 	<div class="header-bottom">
 		<div class="container">
 			<div class="header">
 				<div class="col-md-9 header-left">
 				<div class="top-nav">
 					<ul class="memenu skyblue"><li class="active"><a href="{% url 'home' %}">Bosh sahifa</a></li>
-						<li class="grid"><a href="{% url 'product' %}">Maxsulotlar</a>
-
+						<li class="grid"><a href="{% url 'products' %}">Mahsulotlar</a>
 						</li>
-						<li class="grid"><a href="#">Profil</a>
-							<div class="mepanel">
-								<div class="row">
-									<div class="col1 me-one">
-										<h4>Shop</h4>
-										<ul>
-											<li><a href="products.html">New Arrivals</a></li>
-											<li><a href="products.html">Blazers</a></li>
-											<li><a href="products.html">Swem Wear</a></li>
-											<li><a href="products.html">Accessories</a></li>
-											<li><a href="products.html">Handbags</a></li>
-											<li><a href="products.html">T-Shirts</a></li>
-											<li><a href="products.html">Watches</a></li>
-											<li><a href="products.html">My Shopping Bag</a></li>
-										</ul>
-									</div>
-									<div class="col1 me-one">
-										<h4>Style Zone</h4>
-										<ul>
-											<li><a href="products.html">Shoes</a></li>
-											<li><a href="products.html">Watches</a></li>
-											<li><a href="products.html">Brands</a></li>
-											<li><a href="products.html">Coats</a></li>
-											<li><a href="products.html">Accessories</a></li>
-											<li><a href="products.html">Trousers</a></li>
-										</ul>
-									</div>
-									<div class="col1 me-one">
-										<h4>Popular Brands</h4>
-										<ul>
-											<li><a href="products.html">499 Store</a></li>
-											<li><a href="products.html">Fastrack</a></li>
-											<li><a href="products.html">Casio</a></li>
-											<li><a href="products.html">Fossil</a></li>
-											<li><a href="products.html">Maxima</a></li>
-											<li><a href="products.html">Timex</a></li>
-											<li><a href="products.html">TomTom</a></li>
-											<li><a href="products.html">Titan</a></li>
-										</ul>
-									</div>
-								</div>
-							</div>
+						<li class="grid"><a href="#">Profile</a>
 						</li>
-
 						<li class="grid"><a href="contact.html">Kirish</a>
 						</li>
 					</ul>
 				</div>
 				<div class="clearfix"> </div>
 			</div>
-			<div class="col-md-3 header-right"> 
+			<div class="col-md-3 header-right">
 				<div class="search-bar">
 					<input type="text" value="Search" onfocus="this.value = '';" onblur="if (this.value == '') {this.value = 'Search';}">
 					<input type="submit" value="">
@@ -115,17 +73,17 @@
 			<div class="single-main">
 				<div class="col-md-9 single-main-left">
 				<div class="sngl-top">
-					<div class="col-md-5 single-top-left">	
+					<div class="col-md-5 single-top-left">
 						<div class="flexslider">
 							  <ul class="slides">
-                                  <li data-thumb="{{product.min_image.url}}">
-									<div class="thumb-image"> <img src="{{product.min_image.url}}" data-imagezoom="true" class="img-responsive" alt=""/> </div>
-                                  </li>
-                                  {% for image in images %}
-								<li data-thumb="{{image.images.url}}">
-									<div class="thumb-image"> <img src="{{image.images.url}}" data-imagezoom="true" class="img-responsive" alt=""/> </div>
+								  <li data-thumb="{{product.main_image.url}}">
+									<div class="thumb-image"> <img src="{{product.main_image.url}}" data-imagezoom="true" class="img-responsive" alt=""/> </div>
 								</li>
-                                  {% endfor %}
+								  {% for image in images %}
+								<li data-thumb="{{image.image.url}}">
+									<div class="thumb-image"> <img src="{{image.image.url}}" data-imagezoom="true" class="img-responsive" alt=""/> </div>
+								</li>
+								{% endfor %}
 							  </ul>
 						</div>
 						<!-- FlexSlider -->
@@ -142,7 +100,7 @@
 						  });
 						});
 						</script>
-					</div>	
+					</div>
 					<div class="col-md-7 single-top-right">
 						<div class="single-para simpleCart_shelfItem">
 						<h2>{{product.title}}</h2>
@@ -156,67 +114,51 @@
 									</ul>
 								<div class="review">
 									<a href="#"> 1 customer review </a>
-									
+
 								</div>
 							<div class="clearfix"> </div>
 							</div>
-							
-							<h5 class="item_price">$ {{product.price}}</h5>
-							<p>{{product.desc}}</p>
-							<div class="available">
 
-						</div>
-								<a href="#" class="add-cart item_add">ADD TO CART</a>
-							
-						</div>
+							<h5 class="item_price">$ {{product.price}}</h5>
+							<p> {{product.desc}}</p>
+							<div class="available">
+								<form method="post" action="{% url 'add_to_cart' product.id %}">
+									{% csrf_token %}
+
+									<input name="quantity" type="number" id="quantity" value="1" min="1">
+
+									<div>
+										<button type="submit" class="add-cart item_add">
+											ADD TO CART
+										</button>
+									</div>
+								</form>
+
 					</div>
 					<div class="clearfix"> </div>
 				</div>
 				<div class="tabs">
 					<ul class="menu_drop">
+
 	 		</ul>
 				</div>
 				<div class="latestproducts">
 					<div class="product-one">
-						<div class="col-md-4 product-left p-left"> 
+						{% for product in related_products %}
+						<div class="col-md-4 product-left p-left">
 							<div class="product-main simpleCart_shelfItem">
-								<a href="single.html" class="mask"><img class="img-responsive zoom-img" src="{{product.min_image}}" alt="" /></a>
+								<a href="" class="mask"><img class="img-responsive zoom-img" src="{{product.main_image.url}}" alt="" /></a>
 								<div class="product-bottom">
-									<h3>Smart Watches</h3>
+									<h3>{{product.title}}</h3>
 									<p>Explore Now</p>
-									<h4><a class="item_add" href="#"><i></i></a> <span class=" item_price">$ 329</span></h4>
+									<h4><a class="item_add" href="#"><i></i></a> <span class=" item_price">$ {{product.price}}</span></h4>
 								</div>
 								<div class="srch">
-									<span>-50%</span>
+									<span>-{{product.precent}}%</span>
 								</div>
 							</div>
 						</div>
-						<div class="col-md-4 product-left p-left"> 
-							<div class="product-main simpleCart_shelfItem">
-								<a href="single.html" class="mask"><img class="img-responsive zoom-img" src="images/p-2.png" alt="" /></a>
-								<div class="product-bottom">
-									<h3>Smart Watches</h3>
-									<p>Explore Now</p>
-									<h4><a class="item_add" href="#"><i></i></a> <span class=" item_price">$ 329</span></h4>
-								</div>
-								<div class="srch">
-									<span>-50%</span>
-								</div>
-							</div>
-						</div>
-						<div class="col-md-4 product-left p-left"> 
-							<div class="product-main simpleCart_shelfItem">
-								<a href="single.html" class="mask"><img class="img-responsive zoom-img" src="images/p-3.png" alt="" /></a>
-								<div class="product-bottom">
-									<h3>Smart Watches</h3>
-									<p>Explore Now</p>
-									<h4><a class="item_add" href="#"><i></i></a> <span class=" item_price">$ 329</span></h4>
-								</div>
-								<div class="srch">
-									<span>-50%</span>
-								</div>
-							</div>
-						</div>
+						{% endfor %}
 						<div class="clearfix"></div>
 					</div>
 				</div>
@@ -229,10 +171,10 @@
 								<div class="col col-4">
 									<label class="checkbox"><input type="checkbox" name="checkbox" checked=""><i></i>All Accessories</label>
 								</div>
-								<div class="col col-4">								
+								<div class="col col-4">
 									<label class="checkbox"><input type="checkbox" name="checkbox"><i></i>Women Watches</label>
 									<label class="checkbox"><input type="checkbox" name="checkbox"><i></i>Kids Watches</label>
-									<label class="checkbox"><input type="checkbox" name="checkbox"><i></i>Men Watches</label>			
+									<label class="checkbox"><input type="checkbox" name="checkbox"><i></i>Men Watches</label>
 								</div>
 							</div>
 						</section>
@@ -254,7 +196,7 @@
 									<label class="checkbox"><input type="checkbox" name="checkbox"><i></i>Maxima</label>
 									<label class="checkbox"><input type="checkbox" name="checkbox"><i></i>Yepme</label>
 									<label class="checkbox"><input type="checkbox" name="checkbox"><i></i>Citizen</label>
-									<label class="checkbox"><input type="checkbox" name="checkbox"><i></i>Diesel</label>			
+									<label class="checkbox"><input type="checkbox" name="checkbox"><i></i>Diesel</label>
 								</div>
 							</div>
 						</section>
@@ -296,7 +238,7 @@
 									<label class="radio"><input type="radio" name="radio"><i></i>20 % and above</label>
 									<label class="radio"><input type="radio" name="radio"><i></i>10 % and above</label>
 								</div>
-							</div>						
+							</div>
 						</section>
 					</div>
 				</div>
@@ -342,7 +284,7 @@
 					<h4>The company name,
 						<span>Lorem ipsum dolor,</span>
 						Glasglow Dr 40 Fe 72.</h4>
-					<h5>+955 123 4567</h5>	
+					<h5>+955 123 4567</h5>
 					<p><a href="mailto:example@email.com">contact@example.com</a></p>
 				</div>
 				<div class="clearfix"></div>
@@ -360,9 +302,7 @@
 						<input type="submit" value="Subscribe">
 					</form>
 				</div>
-				<div class="col-md-6 footer-right">					
-					<p>© 2015 Luxury Watches. All Rights Reserved | Design by  <a href="http://w3layouts.com/" target="_blank">W3layouts</a> </p>
-				</div>
+
 				<div class="clearfix"></div>
 			</div>
 		</div>

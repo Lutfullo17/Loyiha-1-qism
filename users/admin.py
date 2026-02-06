@@ -1,5 +1,5 @@
 from django.contrib import admin
 
-from . import models
+from .models import  *
 
-admin.site.register(models.User)
+admin.site.register([User, EmailCode, WishList, Cart, Order, OrderItem])
